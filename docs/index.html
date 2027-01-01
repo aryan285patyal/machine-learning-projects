@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Learning Projects | Aryan Patyal</title>
+<meta name="description" content="Two machine learning projects by Aryan Patyal: gas turbine energy prediction and Walmart demand forecasting.">
+<meta property="og:title" content="Machine Learning Projects | Aryan Patyal">
+<meta property="og:description" content="Gas turbine energy prediction and Walmart demand forecasting, with full reports and code.">
+<meta property="og:image" content="https://aryan285patyal.github.io/machine-learning-projects/gas-turbine.png">
+<style>
+:root{--ink:#17212b;--soft:#52606d;--line:#dde3e8;--blue:#005f98;--bg:#f7f9fa}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header{padding:64px 0 40px}
+h1{font-size:clamp(2rem,5vw,2.9rem);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+header p{max-width:62ch;margin:0 0 8px;color:var(--soft)}
+a{color:var(--blue)}
+article{background:#fff;border:1px solid var(--line);border-radius:8px;margin:0 0 32px;overflow:hidden}
+article img{display:block;width:100%;height:auto;padding:20px 20px 0}
+.body{padding:20px 28px 28px}
+h2{font-size:1.5rem;line-height:1.25;margin:0 0 8px}
+.body p{margin:0 0 16px;max-width:68ch}
+dl{display:flex;flex-wrap:wrap;gap:12px 40px;margin:0 0 20px;padding:16px 0;border-block:1px solid var(--line)}
+dt{font-size:.85rem;color:var(--soft)}
+dd{margin:0;font-size:1.35rem;font-weight:650;font-variant-numeric:tabular-nums}
+.links{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.btn{background:var(--blue);color:#fff;text-decoration:none;padding:9px 18px;border-radius:6px;font-weight:600}
+.btn:hover{background:#00466f}
+a:focus-visible{outline:3px solid #e69f00;outline-offset:3px}
+footer{padding:8px 0 56px;color:var(--soft);font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Machine Learning Projects</h1>
+<p>By Aryan Patyal, Computer Science major and Data Science minor at Arizona State University. Each report runs from raw data to results on data the models never saw.</p>
+<p><a href="https://github.com/aryan285patyal/machine-learning-projects">View the code on GitHub</a></p>
+</header>
+<main>
+<article>
+<img src="gas-turbine.png" alt="Two line charts of predicted energy as the air gets warmer. Lasso draws parallel lines. The neural network draws a steeper line at high firing.">
+<div class="body">
+<h2>Gas turbine energy prediction</h2>
+<p>How much energy will a power plant turbine produce for a given firing level and weather? A small neural network, trained on three years of hourly sensor data and tested on the next two.</p>
+<dl>
+<div><dt>Variation explained (R²)</dt><dd>0.94</dd></div>
+<div><dt>Average error</dt><dd>3.3 MWh</dd></div>
+<div><dt>Less error than baseline</dt><dd>72%</dd></div>
+</dl>
+<div class="links"><a class="btn" href="gas-turbine-energy-prediction.html">Read the gas turbine report</a><a href="https://github.com/aryan285patyal/machine-learning-projects/tree/main/gas-turbine-energy-prediction">Summary and code</a></div>
+</div>
+</article>
+<article>
+<img src="walmart.png" alt="A histogram of units sold per day, and a bar chart showing weekends with the highest mean units sold.">
+<div class="body">
+<h2>Walmart demand forecasting</h2>
+<p>How much of a perishable item should a store order? Naive Bayes predicts a demand tier and k-nearest neighbors predicts units sold, for three items across 10 stores.</p>
+<dl>
+<div><dt>Demand tier accuracy</dt><dd>66%</dd></div>
+<div><dt>Baseline accuracy</dt><dd>41%</dd></div>
+<div><dt>Within one tier</dt><dd>96%</dd></div>
+</dl>
+<div class="links"><a class="btn" href="walmart-demand-forecasting.html">Read the Walmart report</a><a href="https://github.com/aryan285patyal/machine-learning-projects/tree/main/walmart-demand-forecasting">Summary and code</a></div>
+</div>
+</article>
+</main>
+<footer>Built for DAT 402, Machine Learning for Data Science, Fall 2026.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Walmart M5 data is downloaded from Kaggle, not stored here
+walmart-demand-forecasting/data/*.csv
+walmart-demand-forecasting/data/*.zip
+
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+.DS_Store
