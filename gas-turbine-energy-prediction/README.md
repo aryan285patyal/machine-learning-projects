@@ -57,18 +57,6 @@ k-means was run on all 31 combinations of the five inputs. Clusters from firing 
 
 ## Approach
 
-```mermaid
-flowchart LR
-    A["Five yearly files<br>36,733 readings"] --> B["Clean and<br>check ranges"]
-    B --> C["Leave out columns<br>that leak the answer"]
-    C --> D["Split by year"]
-    D --> E["k-means<br>operating levels"]
-    D --> F["Lasso"]
-    D --> G["Neural network"]
-    F --> H["Test once on<br>2014 and 2015"]
-    G --> H
-```
-
 1. **Cleaning:** combined five yearly files, removed 7 repeated log entries, and checked every column against physical limits or the published range.
 2. **Avoiding leakage:** left out compressor and exhaust pressure. They track energy almost perfectly (r = 0.99 and 0.96) because they are results of the same hour of operation.
 3. **Splitting by year:** train on 2011 and 2012, tune on 2013, test on 2014 and 2015.

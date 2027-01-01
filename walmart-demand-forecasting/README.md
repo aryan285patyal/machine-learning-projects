@@ -63,18 +63,6 @@ With 30 neighbors, kNN pulls predictions toward the middle and misses the extrem
 
 ## Approach
 
-```mermaid
-flowchart LR
-    A["Sales, calendar<br>and price files"] --> B["Join and<br>reshape"]
-    B --> C["Trace zeros and<br>level shifts"]
-    C --> D["Day type, lag and<br>rolling features"]
-    D --> E["Split by date"]
-    E --> F["Naive Bayes<br>demand tier"]
-    E --> G["k-nearest neighbors<br>units sold"]
-    F --> H["Compare with<br>baselines"]
-    G --> H
-```
-
 1. **Data:** joined sales, calendar and price files, then reshaped 1,941 daily columns into one row per item, store and day.
 2. **Cleaning:** traced unusual zeros and level shifts to their source before deciding what to drop. 25,980 rows remain after feature engineering.
 3. **Features:** day type, sales on the same weekday last week, and a 28 day rolling average that uses only past days.

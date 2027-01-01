@@ -151,14 +151,14 @@ def draw_turbine(theme, data):
     fig.tight_layout(w_pad=2)
     save(fig, TURBINE, "what-if", theme)
 
-    fig, ax = plt.subplots(figsize=(6.4, 3.5))
+    fig, ax = plt.subplots(figsize=(4.6, 2.9))
     names, values = ["Baseline", "Lasso", "Neural network"], [11.707, 4.251, 3.256]
     ax.barh(names, values, color=[t["soft"], t["soft"], t["b"]], height=0.58)
     for i, v in enumerate(values):
         ax.text(v + 0.2, i, f"{v:.1f} MWh", va="center", fontweight="bold")
-    ax.invert_yaxis(); ax.set_xlim(0, 14); ax.grid(False); ax.set_xticks([])
+    ax.invert_yaxis(); ax.set_xlim(0, 16); ax.grid(False); ax.set_xticks([])
     ax.spines["bottom"].set_visible(False); ax.tick_params(axis="y", colors=t["ink"])
-    ax.set_title("Average error on two unseen years")
+    ax.set_title("Average error on two unseen years", x=-0.5)
     save(fig, TURBINE, "model-comparison", theme)
 
 
@@ -270,14 +270,14 @@ def draw_walmart(theme, data):
     ax.set_xlabel("Number of neighbors averaged (k)"); ax.set_ylabel("Error, RMSE (units)")
     save(fig, WALMART, "choosing-k", theme)
 
-    fig, ax = plt.subplots(figsize=(6.4, 3.5))
+    fig, ax = plt.subplots(figsize=(4.6, 2.9))
     names, values = ["Baseline", "Calendar only", "With item and store"], [41.2, 37.6, 66.3]
     ax.barh(names, values, color=[t["soft"], t["soft"], t["b"]], height=0.58)
     for i, v in enumerate(values):
         ax.text(v + 1, i, f"{v:.0f}%", va="center", fontweight="bold")
-    ax.invert_yaxis(); ax.set_xlim(0, 78); ax.grid(False); ax.set_xticks([])
+    ax.invert_yaxis(); ax.set_xlim(0, 80); ax.grid(False); ax.set_xticks([])
     ax.spines["bottom"].set_visible(False); ax.tick_params(axis="y", colors=t["ink"])
-    ax.set_title("Demand tier accuracy on unseen months")
+    ax.set_title("Tier accuracy on unseen months", x=-0.62)
     save(fig, WALMART, "model-comparison", theme)
 
 
