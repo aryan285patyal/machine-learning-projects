@@ -1,10 +1,14 @@
-# Predicting the Energy Output of a Gas Turbine
+<p align="center">
+  <img src="figures/header.svg" width="100%" alt="Gas Turbine Energy Prediction. R² 0.94 on two unseen years, 3.3 MWh average error, 36,733 hourly readings.">
+</p>
 
-**Given the weather and a planned firing level, how much energy will a power plant turbine produce?**
+<p align="center">
+  <b><a href="gas_turbine_energy_prediction.ipynb">Notebook</a></b> ·
+  <b><a href="https://aryan285patyal.github.io/machine-learning-projects/gas-turbine-energy-prediction.html">Full report</a></b> ·
+  <b><a href="../README.md">All projects</a></b>
+</p>
 
 A plant operator has to commit output to the grid ahead of time. This project estimates that output from five inputs, using hourly sensor data from a gas turbine in Turkey (36,733 readings, 2011 to 2015).
-
-[Notebook](gas_turbine_energy_prediction.ipynb) · [Full rendered report](https://aryan285patyal.github.io/machine-learning-projects/gas-turbine-energy-prediction.html) · [All projects](../)
 
 ## Results
 
@@ -20,21 +24,50 @@ Network scores are the average of three training runs with different random seed
 
 ## Key findings
 
-**1. Firing temperature drives output, and it hides the effect of the weather.** Across all readings, ambient temperature looks unrelated to energy (r = -0.09). Within the high firing group the correlation is -0.82, and each extra degree costs about 1 MWh.
+### 1. Firing temperature drives output, and it hides the effect of the weather
 
-![Ambient temperature against energy at three firing levels](figures/temperature_effect_by_firing_level.png)
+Across all readings, ambient temperature looks unrelated to energy (r = -0.09). Within the high firing group the correlation is -0.82, and each extra degree costs about 1 MWh.
 
-**2. A small neural network beats a straight line, and a bigger one does not help.** Six network sizes were compared on a separate validation year. Error kept falling on the training years but rose on the validation year as networks grew, which is overfitting.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/temperature-effect-dark.png">
+  <img src="figures/temperature-effect-light.png" alt="Energy against ambient temperature at low, medium and high firing. The slope is steepest at high firing." width="100%">
+</picture>
 
-![Prediction error for each network size](figures/network_size_comparison.png)
+### 2. A small neural network beats a straight line, and a bigger one does not help
 
-**3. The network learned an interaction that lasso cannot represent.** Lasso predicts the same loss per degree at every firing level. The network predicts a much steeper loss at high firing, which matches the data.
+Six network sizes were compared on a separate validation year. Error kept falling on the training years but rose on the validation year as networks grew, which is overfitting.
 
-![Predicted energy as the air gets warmer](figures/what_if_lasso_vs_network.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/network-size-dark.png">
+  <img src="figures/network-size-light.png" alt="Training error keeps falling as networks grow, while validation error rises after the chosen size." width="100%">
+</picture>
 
-**4. Clustering finds structure, not relevance.** k-means was run on all 31 combinations of the five inputs. Clusters from firing temperature alone explained 82% of the variation in energy, and adding other inputs made that worse.
+### 3. The network learned an interaction that lasso cannot represent
+
+Lasso predicts the same loss per degree at every firing level. The network predicts a much steeper loss at high firing, which matches the data.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/what-if-dark.png">
+  <img src="figures/what-if-light.png" alt="Predicted energy as the air warms. Lasso draws parallel lines. The neural network draws a steeper line at high firing." width="100%">
+</picture>
+
+### 4. Clustering finds structure, not relevance
+
+k-means was run on all 31 combinations of the five inputs. Clusters from firing temperature alone explained 82% of the variation in energy, and adding other inputs made that worse.
 
 ## Approach
+
+```mermaid
+flowchart LR
+    A["Five yearly files<br>36,733 readings"] --> B["Clean and<br>check ranges"]
+    B --> C["Leave out columns<br>that leak the answer"]
+    C --> D["Split by year"]
+    D --> E["k-means<br>operating levels"]
+    D --> F["Lasso"]
+    D --> G["Neural network"]
+    F --> H["Test once on<br>2014 and 2015"]
+    G --> H
+```
 
 1. **Cleaning:** combined five yearly files, removed 7 repeated log entries, and checked every column against physical limits or the published range.
 2. **Avoiding leakage:** left out compressor and exhaust pressure. They track energy almost perfectly (r = 0.99 and 0.96) because they are results of the same hour of operation.

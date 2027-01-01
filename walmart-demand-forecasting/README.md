@@ -1,10 +1,14 @@
-# Forecasting Walmart Demand for Perishable Goods
+<p align="center">
+  <img src="figures/header.svg" width="100%" alt="Walmart Demand Forecasting. 66% tier accuracy against a 41% baseline, across 10 stores in 3 states.">
+</p>
 
-**How much of a perishable item should a store order?** Order too much and it spoils. Order too little and customers leave empty handed.
+<p align="center">
+  <b><a href="walmart_demand_forecasting.ipynb">Notebook</a></b> ·
+  <b><a href="https://aryan285patyal.github.io/machine-learning-projects/walmart-demand-forecasting.html">Full report</a></b> ·
+  <b><a href="../README.md">All projects</a></b>
+</p>
 
 This project uses real Walmart sales data to predict a demand tier (Low, Normal or High) and the number of units sold, for three high volume food items across 10 stores in California, Texas and Wisconsin.
-
-[Notebook](walmart_demand_forecasting.ipynb) · [Full rendered report](https://aryan285patyal.github.io/machine-learning-projects/walmart-demand-forecasting.html) · [All projects](../)
 
 ## Results
 
@@ -16,27 +20,60 @@ Trained on January 2014 to June 2015, with July to December 2015 held out for tu
 | Demand tier | Naive Bayes, calendar only | 37.6% accuracy | 41.2% |
 | Units sold | k-nearest neighbors (k = 30) | RMSE 18.47, R² 0.60 | RMSE 18.40 (repeat last week's sales) |
 
-The classifier clearly beats its baseline. **The kNN regressor does not:** it only matches the simple rule of repeating last week's sales. The notebook breaks down why.
+> [!NOTE]
+> The classifier clearly beats its baseline. **The kNN regressor does not:** it only matches the simple rule of repeating last week's sales. The notebook breaks down why.
 
 ## Key findings
 
-**1. Weekends sell 41% more than weekdays.** Cultural and sporting events also sit above average, while national holidays fall slightly below it.
+### 1. Weekends sell 41% more than weekdays
 
-![Distribution of units sold and mean units by day type](figures/demand_by_day_type.png)
+Cultural and sporting events also sit above average, while national holidays fall slightly below it.
 
-**2. Which item and store matters more than the kind of day.** Calendar features alone lost to the baseline. Adding item and store took accuracy from 38% to 66%, and only 4% of predictions missed by two tiers.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/demand-by-day-type-dark.png">
+  <img src="figures/demand-by-day-type-light.png" alt="Mean units sold by day type. Weekends are highest at 49, weekdays lowest at 35, and the average is 39." width="100%">
+</picture>
 
-![Confusion matrices for both Naive Bayes versions](figures/naive_bayes_confusion.png)
+### 2. Which item and store matters more than the kind of day
 
-**3. One unstable product shaped the whole dataset.** The best selling item had a launch ramp in 2011, a spike in 2013 and 1,818 unexplained zero sale days after that. Tracing this led to using only data from 2014 onward.
+Calendar features alone lost to the baseline. Adding item and store took accuracy from 38% to 66%, and only 4% of predictions missed by two tiers.
 
-![Average daily units sold by month for each item](figures/sales_by_item.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/confusion-dark.png">
+  <img src="figures/confusion-light.png" alt="Confusion matrices. Calendar features alone are right 38% of the time. Adding item and store raises it to 66%." width="100%">
+</picture>
 
-**4. Averaging hides the busiest days.** With 30 neighbors, kNN pulls predictions toward the middle and misses the extremes that matter most for ordering.
+### 3. One unstable product shaped the whole dataset
 
-![Training and validation error for each value of k](figures/knn_choosing_k.png)
+The best selling item had a launch ramp in 2011, a spike in 2013 and 1,818 unexplained zero sale days after that. Tracing this led to using only data from 2014 onward.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/sales-by-item-dark.png">
+  <img src="figures/sales-by-item-light.png" alt="Monthly sales per item. FOODS_3_090 spikes in 2013 and dips close to zero, while the other two items stay steady." width="100%">
+</picture>
+
+### 4. Averaging hides the busiest days
+
+With 30 neighbors, kNN pulls predictions toward the middle and misses the extremes that matter most for ordering.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/choosing-k-dark.png">
+  <img src="figures/choosing-k-light.png" alt="Training and validation error for each number of neighbors. Validation error is lowest at 30." width="100%">
+</picture>
 
 ## Approach
+
+```mermaid
+flowchart LR
+    A["Sales, calendar<br>and price files"] --> B["Join and<br>reshape"]
+    B --> C["Trace zeros and<br>level shifts"]
+    C --> D["Day type, lag and<br>rolling features"]
+    D --> E["Split by date"]
+    E --> F["Naive Bayes<br>demand tier"]
+    E --> G["k-nearest neighbors<br>units sold"]
+    F --> H["Compare with<br>baselines"]
+    G --> H
+```
 
 1. **Data:** joined sales, calendar and price files, then reshaped 1,941 daily columns into one row per item, store and day.
 2. **Cleaning:** traced unusual zeros and level shifts to their source before deciding what to drop. 25,980 rows remain after feature engineering.
